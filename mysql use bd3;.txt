@@ -1,0 +1,113 @@
+mysql> use bd3;
+Database changed
+mysql> create table product(productID int,productname varchar(20),category varchar(20),unitprice(10,2));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(10,2))' at line 1
+mysql> create table product(productID int,productname varchar(20),category varchar(20),unitprice decimal(10,2));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into product values(101, 'Laptop', 'Electronics', 500.00),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into product values(101, 'Laptop', 'Electronics', 500.00),(102, 'Smartphone', 'Electronics', 300.00),(103, 'Headphones', 'Electronics', 30.00),(104, 'Keyboard', 'Electronics', 20.00),(105, 'Mouse', 'Electronics', 15.00);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from products;
+ERROR 1146 (42S02): Table 'bd3.products' doesn't exist
+mysql> select * from product;
++-----------+-------------+-------------+-----------+
+| productID | productname | category    | unitprice |
++-----------+-------------+-------------+-----------+
+|       101 | Laptop      | Electronics |    500.00 |
+|       102 | Smartphone  | Electronics |    300.00 |
+|       103 | Headphones  | Electronics |     30.00 |
+|       104 | Keyboard    | Electronics |     20.00 |
+|       105 | Mouse       | Electronics |     15.00 |
++-----------+-------------+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from product where category='Electronics';
++-----------+-------------+-------------+-----------+
+| productID | productname | category    | unitprice |
++-----------+-------------+-------------+-----------+
+|       101 | Laptop      | Electronics |    500.00 |
+|       102 | Smartphone  | Electronics |    300.00 |
+|       103 | Headphones  | Electronics |     30.00 |
+|       104 | Keyboard    | Electronics |     20.00 |
+|       105 | Mouse       | Electronics |     15.00 |
++-----------+-------------+-------------+-----------+
+5 rows in set (0.01 sec)
+
+mysql> select productID,unitprice from product;
++-----------+-----------+
+| productID | unitprice |
++-----------+-----------+
+|       101 |    500.00 |
+|       102 |    300.00 |
+|       103 |     30.00 |
+|       104 |     20.00 |
+|       105 |     15.00 |
++-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select productID,name from product where unitprice>100;
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select productID,productname from product where unitprice>100;
++-----------+-------------+
+| productID | productname |
++-----------+-------------+
+|       101 | Laptop      |
+|       102 | Smartphone  |
++-----------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> select avg(unitprice) from product;
++----------------+
+| avg(unitprice) |
++----------------+
+|     173.000000 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql> select productname,unitprice from product where unitprice=(select max(unitprice)from product);
++-------------+-----------+
+| productname | unitprice |
++-------------+-----------+
+| Laptop      |    500.00 |
++-------------+-----------+
+1 row in set (0.01 sec)
+
+mysql> select productname,unitprice from product order by unitprice desc;
++-------------+-----------+
+| productname | unitprice |
++-------------+-----------+
+| Laptop      |    500.00 |
+| Smartphone  |    300.00 |
+| Headphones  |     30.00 |
+| Keyboard    |     20.00 |
+| Mouse       |     15.00 |
++-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select productname,unitprice from product where unitprice>=20 and unitprice<=600;
++-------------+-----------+
+| productname | unitprice |
++-------------+-----------+
+| Laptop      |    500.00 |
+| Smartphone  |    300.00 |
+| Headphones  |     30.00 |
+| Keyboard    |     20.00 |
++-------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select productname,category from product order by category asc;
++-------------+-------------+
+| productname | category    |
++-------------+-------------+
+| Laptop      | Electronics |
+| Smartphone  | Electronics |
+| Headphones  | Electronics |
+| Keyboard    | Electronics |
+| Mouse       | Electronics |
++-------------+-------------+
+5 rows in set (0.00 sec)
